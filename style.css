@@ -1,0 +1,763 @@
+:root {
+  --text-color: #1a1c20;
+  --link-color: #4a76ee;
+  --background-color: #eeeff1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background-color);
+  max-width: 1400px;
+  margin: 0 auto;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+/* Navbar */
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 9999;
+  padding: 0 50px;
+  height: 60px;
+  background-color: rgba(245, 243, 243, 0.8);
+  padding: 1.4rem 7%;
+  backdrop-filter: blur(5px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+nav .left a {
+  color: var(--text-color);
+  font-size: 22px;
+  font-weight: bold;
+  font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+}
+
+nav .right a {
+  color: var(--text-color);
+  margin: 0 10px;
+}
+
+nav .right a:last-child {
+  color: var(--text-color);
+  padding: 5px 8px;
+}
+
+nav .right a span {
+  margin-left: 5px;
+}
+
+nav .right a {
+  color: var(--text-color);
+  margin: 0 10px;
+  position: relative;
+  text-decoration: none;
+  padding-bottom: 4px;
+}
+
+nav .right a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--text-color);
+  transition: width 0.3s ease;
+}
+
+nav .right a:hover::after,
+nav .right a:focus::after {
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  /* navbar */
+  nav {
+    padding: 0 20px;
+  }
+
+  nav .right a {
+    font-size: 22px;
+  }
+
+  nav .right a:last-child {
+    background-color: transparent;
+    padding: 0;
+  }
+
+  nav .right a span {
+    display: none;
+  }
+}
+
+.logo {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.logo:hover {
+  transform: scale(1.1);
+}
+
+/* Section 1:hero */
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 50px;
+  margin: 50px 0;
+  margin-bottom: 100px;
+  gap: 40px;
+}
+
+.hero-section .text {
+  flex: 5;
+}
+
+.hero-section .text h2 {
+  font-size: 45px;
+}
+
+.hero-section .text .links {
+  margin-top: 25px;
+}
+
+.hero-section .text .links a {
+  display: inline-block;
+  padding: 5px 10px;
+  border: 2px solid var(--link-color);
+  border-radius: 5px;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  transition: 1s;
+}
+
+.hero-section .text .links a:hover {
+  color: var(--text-color);
+  border: 2px solid var(--text-color);
+}
+
+.hero-section .headshot {
+  flex: 2;
+  display: flex;
+  justify-content: right;
+}
+
+.hero-section .headshot img {
+  border-radius: 50px;
+  width: 400px;
+  height: 450px;
+  transition: transform 0.3s ease;
+}
+
+.hero-section .headshot img:hover {
+  transform: scale(1.1);
+}
+
+.see-more-btn {
+  position: relative;
+  display: inline-block;
+  margin-top: 25px;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 500;
+  color: black;
+  text-decoration: none;
+  border: 1px solid black;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: color 0.3s ease;
+}
+
+/* Garis animasi */
+.see-more-btn {
+  position: relative;
+  display: inline-block;
+  margin-top: 10px; /* Jarak dari teks di atas */
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 500;
+  color: black;
+  text-decoration: none;
+  border: 1px solid black;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: color 0.3s ease;
+}
+
+/* Garis animasi */
+.see-more-btn::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background-color: black;
+  z-index: -1;
+  transition: left 0.3s ease;
+}
+
+.see-more-btn:hover {
+  color: white;
+}
+
+.see-more-btn:hover::after {
+  left: 0;
+}
+
+.hero-section {
+  padding-top: 60px; /* jarak dari navbar ke heading */
+  padding-left: 7%; /* sama dengan padding nav biar sejajar */
+  padding-right: 7%;
+}
+
+.hero-section .text {
+  max-width: 600px; /* biar teks nggak kepanjangan */
+}
+
+.hero-section .text h2 {
+  margin-bottom: 15px; /* jarak ke paragraf */
+}
+
+.hero-section .text p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 30px; /* jarak ke tombol */
+  color: #333; /* abu gelap biar nyaman dibaca */
+}
+
+.see-more-btn {
+  position: relative;
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 500;
+  color: black;
+  text-decoration: none;
+  border: 1px solid black;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: color 0.3s ease;
+}
+
+/* Efek animasi background */
+.see-more-btn::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background-color: black;
+  z-index: -1;
+  transition: left 0.3s ease;
+}
+
+.see-more-btn:hover {
+  color: white;
+}
+
+.see-more-btn:hover::after {
+  left: 0;
+}
+
+@media (max-width: 600px) {
+  /* navbar */
+  nav {
+    padding: 0 20px;
+  }
+
+  nav .right a {
+    font-size: 22px;
+  }
+
+  .nav .right a:last-child {
+    color: var(--text-color);
+    background-color: transparent;
+    padding: 0;
+  }
+
+  nav .right a span {
+    display: none;
+  }
+
+  /* Section 1: Hero */
+  .hero-section {
+    padding: 0 20px;
+  }
+
+  .hero-section .text h2 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 850px) {
+  /* Section 2: Hero */
+  .hero-section .text h2 {
+    font-size: 35px;
+  }
+}
+
+@media (max-width: 740px) {
+  .hero-section {
+    flex-direction: column-reverse;
+  }
+
+  .hero-section .headshot img {
+    width: 200px;
+  }
+}
+
+.emoji {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.emoji:hover {
+  transform: scale(1.2);
+}
+
+.name {
+  display: inline-block;
+  font-weight: bold;
+  font-size: 3rem;
+  background: linear-gradient(90deg, black, gray, black);
+  background-size: 200% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  transition: all 0.3s ease;
+}
+
+.name {
+  animation: wave 1s linear infinite;
+  /* Tambahkan :hover pada .name diatas untuk membuat ketika di on pointer */
+}
+
+.kedai-tittle {
+  display: inline-block;
+  font-weight: bold;
+  font-size: 1.1rem;
+  background: linear-gradient(90deg, #b6895b, #db8937, #b6895b);
+  background-size: 200% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  transition: all 0.3s ease;
+}
+
+.kedai-tittle {
+  animation: wave 5s linear infinite;
+}
+
+@keyframes wave {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Section 2: About Me */
+.about-section {
+  padding: 100px 7%;
+  margin: 100px 7%;
+  color: black;
+}
+
+.about-container {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap; /* Biar responsif */
+}
+
+.about-image {
+  flex: 1 1 300px;
+  text-align: center;
+}
+
+.about-image img {
+  width: 350px;
+  height: 350px; /* tinggi sama dengan lebar */
+  object-fit: cover; /* supaya tidak ketarik */
+  border-radius: 3%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.about-text {
+  flex: 2 1 400px;
+}
+
+.about-text h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+/* Section 3: Skills */
+.skills-section {
+  padding: 0 50px;
+  margin-bottom: 100px;
+}
+
+.skills-section h2 {
+  text-align: center;
+  margin-bottom: 50px;
+  margin-top: 50px;
+  font-size: 35px;
+}
+
+.skills-section .text {
+  text-align: center;
+  margin-bottom: 30px;
+  margin-top: 10px;
+  padding-left: 50px;
+  padding-right: 50px;
+}
+
+.skills-section .cells {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.skills-section .cells .cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  width: 200px;
+  padding: 10px 20px;
+  margin: 10px;
+  border: 1.5px solid #d3d3d3;
+  border-radius: 5px;
+}
+
+.skills-section .cells .cell img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  border-radius: 2px;
+}
+
+.skills-section .cells .cell span {
+  font-size: 18px;
+}
+
+/* Section 3: Skills */
+.skills-section {
+  padding: 0px 20px;
+}
+
+.skills-section .cells .cell span {
+  font-size: 16px;
+}
+
+/* Section 4: testimony */
+.testimony-section {
+  text-align: center;
+}
+
+.testimony-section .group {
+  flex-direction: column;
+}
+
+.testimony-section {
+  padding: 0 50px;
+  margin-bottom: 100px;
+}
+
+.testimony-section h2 {
+  font-size: 35px;
+  margin-bottom: 30px;
+}
+
+.testimony-section .group {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.testimony-section .group .person-details {
+  text-align: center;
+  flex: 2;
+}
+
+.testimony-section .group .person-details img {
+  aspect-ratio: 1/1;
+  width: 200px;
+  object-fit: cover;
+  border-radius: 50px;
+  margin-bottom: 10px;
+}
+
+.testimony-section .group .person-details p {
+  font-weight: normal;
+}
+
+.testimony-section .group .text {
+  flex: 0;
+}
+
+.my-project-section {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Section 5: Contact */
+.contact-section {
+  padding: 0 20px;
+}
+
+.contact-section .group {
+  flex-direction: column;
+}
+
+.contact-section {
+  padding: 0 50px;
+  margin-bottom: 100px;
+}
+
+.contact-section h2 {
+  font-size: 35px;
+}
+
+.contact-section .group {
+  display: flex;
+  gap: 50px;
+}
+
+.contact-section .group .text {
+  flex: 3;
+  margin-top: 20px;
+}
+
+.contact-section .group form {
+  flex: 3;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-section .group form input,
+.contact-section .group form textarea {
+  border: 2px solid var(--link-color);
+  background-color: transparent;
+  padding: 10px;
+  margin-bottom: 15px;
+  outline: none;
+  resize: none;
+}
+
+.contact-section .group form button {
+  font-size: 16px;
+  color: #fff;
+  background-color: var(--link-color);
+  border: none;
+  height: 50px;
+  cursor: pointer;
+  transition: 0.1s;
+}
+
+.contact-section .group form button:hover {
+  filter: brightness(0.9);
+}
+.skills-section .cells .cell {
+  transition: transform 0.3s ease;
+  cursor: pointer; /* kursor jadi tangan */
+}
+
+.skills-section .cells .cell:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); /* opsional bayangan */
+}
+
+.skills-section .cells .cell img {
+  transition: transform 0.3s ease;
+}
+
+.skills-section .cells .cell img:hover {
+  transform: scale(1.2);
+}
+
+.my-project-section {
+  text-align: center;
+  padding: 50px 20px;
+  font-family: "Poppins", sans-serif, "Segoe UI", Tahoma, Geneva, Verdana,
+    sans-serif;
+}
+
+.section-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.project-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.project-card {
+  width: 300px;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  margin-top: -80px;
+}
+
+.project-card:hover {
+  transform: scale(1.05);
+}
+
+.project-image {
+  background-image: url("https://upload.wikimedia.org/wikipedia/commons/3/3f/Transparent_Background.png");
+  background-size: cover;
+  background-position: center;
+  height: 300px;
+  border-radius: 10px 10px 0 0;
+}
+
+.project-title {
+  background-color: black;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #fff;
+  padding: 20px;
+  font-weight: bold;
+  border-radius: 0 0 10px 10px;
+}
+
+.project-card {
+  background-color: black;
+  border-radius: 5px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); /* ini adalah bayangan */
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+}
+
+.project-description {
+  font-size: 0.8rem;
+  margin-top: -1.8rem;
+  margin-bottom: 0.1rem;
+  color: white;
+  padding: 1rem;
+}
+
+.contact-section {
+  padding: 60px 20px;
+}
+
+.contact-wrapper {
+  max-width: 700px;
+  margin: auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  padding: 40px;
+}
+
+.contact-wrapper h2 {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.contact-wrapper p {
+  color: #555;
+  margin-bottom: 30px;
+  font-size: 15px;
+}
+
+.contact-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #333;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  transition: border 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #4d90fe;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(77, 144, 254, 0.2);
+}
+
+.contact-form button {
+  background-color: #4d90fe;
+  color: white;
+  padding: 14px;
+  width: 100%;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.contact-form button:hover {
+  background-color: #357ae8;
+}
+
+footer {
+  background-color: #222;
+  color: #fff;
+  text-align: center;
+  padding: 20px 0;
+  font-size: 14px;
+  font-family: sans-serif;
+  margin-top: 50px;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer {
+  border-top: 1px solid #444;
+}
